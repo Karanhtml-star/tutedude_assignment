@@ -1,16 +1,18 @@
-# React + Vite
+# Shoe Store: payment with Context API
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run
+    npm install
+    npm run dev
 
-Currently, two official plugins are available:
+## Flow
+Shop -> add to cart -> Proceed to Payment -> /payment -> pay (demo) or Return to shopping
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Files
+- src/context/CartContext.jsx  cart state (useReducer + Context)
+- src/pages/Shop.jsx           products, cart, Proceed to Payment button
+- src/pages/Payment.jsx        order summary, card form, success message
+- src/components/CardForm.jsx  card inputs
+- src/utils/validate.js        card validation
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Test card: 4111 1111 1111 1111, any future MM/YY, any 3-digit CVV.
+This is a demo. A real shop would use a payment gateway and never handle raw card data itself.
